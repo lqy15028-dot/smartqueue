@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SmartQueue</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+/* Title */
+h1 {
+    margin-top: 30px;
+    font-size: 34px;
+}
+
+/* Glass Card */
+.container {
+    margin-top: 30px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 330px;
+    margin-left: auto;
+    margin-right: auto;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+/* Button */
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    background: #00e676;
+    color: black;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #00c853;
+}
+
+/* Queue number */
+.number {
+    font-size: 50px;
+    margin: 20px 0;
+    font-weight: bold;
+    color: #ffeb3b;
+}
+
+/* Text */
+p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Progress bar */
+.progress {
+    width: 100%;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-bar {
+    height: 10px;
+    width: 0%;
+    background: #00e676;
+    transition: 0.5s;
+}
+
+/* Badge */
+.badge {
+    margin-top: 15px;
+    display: inline-block;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* Clock */
+.clock {
+    margin-top: 10px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📱 SmartQueue</h1>
+
+<div class="container">
+    <p>Scan QR / Click to Join Queue</p>
+
+    <button onclick="joinQueue()">Join Queue</button>
+
+    <div class="number" id="queueNumber">-</div>
+    <p id="waiting"></p>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="badge">Live Queue System</div>
+    <div class="clock" id="clock"></div>
+</div>
+
+<script>
+let currentNumber = 0;
+
+// Join queue
+function joinQueue() {
+    currentNumber++;
+
+    document.getElementById("queueNumber").innerText = "Q" + currentNumber;
+    document.getElementById("waiting").innerText =
+        "People ahead: " + (currentNumber - 1);
+
+    // Update progress bar
+    let progress = Math.min(currentNumber * 10, 100);
+    document.getElementById("progressBar").style.width = progress + "%";
+}
+
+// Live clock
+function updateClock() {
+    let now = new Date();
+    document.getElementById("clock").innerText =
+        now.toLocaleTimeString();
+}
+
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
